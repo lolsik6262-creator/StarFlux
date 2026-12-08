@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d22" />
+  <title>Zorynix — Star Station</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main id="app" class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">ZORYNIX</div><div class="brand-sub">STAR STATION <span class="online-dot"></span></div></div></div>
+      <button class="icon-btn" id="profileShortcut" aria-label="Профиль">☻</button>
+    </header>
+    <section id="loading" class="loading-card"><div class="loader-orbit"><i></i></div><p>Синхронизируем звёздную карту…</p></section>
+    <section id="gateScreen" class="gate-screen hidden"></section>
+    <section id="mainContent" class="hidden">
+      <section class="hero-card">
+        <div class="hero-stars"></div>
+        <div class="hero-topline"><span class="eyebrow">ТВОЙ КОСМИЧЕСКИЙ СЧЁТ</span><span class="rank-pill" id="rankPill">✧ NOVICE</span></div>
+        <div class="balance-line"><div><div class="balance-number" id="balance">0</div><div class="balance-label">ЗВЁЗДНЫЙ БАЛАНС <span>⭐</span></div></div><div class="orbit-coin"><div class="coin-core">★</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div></div>
+        <div class="hero-foot"><div><span class="tiny-muted">Всего добыто</span><b id="totalEarned">0 ⭐</b></div><div class="hero-divider"></div><div><span class="tiny-muted">Сегодня</span><b id="todayEarned">0 / 60 ⭐</b></div><div class="hero-divider"></div><div><span class="tiny-muted">Приглашено</span><b id="refCount">0</b></div></div>
+      </section>
+      <div class="daily-cap-wrap"><div class="cap-label"><span>Дневной энергобаланс</span><b id="capText">0 / 200 ⭐</b></div><div class="cap-track"><div id="capFill" class="cap-fill"></div></div><div class="cap-sub"><span>Обычные награды: до 60 ⭐</span><span>Вместе с рефералами: до 200 ⭐</span></div></div>
+      <section class="section-head"><div><span class="eyebrow">ТВОЯ ОРБИТА</span><h2>Панель капитана</h2></div><button class="text-action" id="historyBtn">История ↗</button></section>
+      <section class="quick-grid">
+        <div class="quick-card streak-card"><div class="quick-icon">🔥</div><div><span class="quick-label">Серия входов</span><b id="streak">0 дней</b></div><button id="dailyBtn" class="mini-claim">Забрать</button></div>
+        <div class="quick-card mission-card"><div class="quick-icon">🎯</div><div><span class="quick-label">Активные миссии</span><b id="taskCount">0 заданий</b></div><button class="mini-claim alt" data-tab="tasks">Открыть</button></div>
+      </section>
+      <section class="section-head game-head"><div><span class="eyebrow">АРКАДНЫЙ СЕКТОР</span><h2>Играй и добывай</h2></div><span class="live-tag"><i></i> LIVE GAMES</span></section>
+      <div class="games-grid" id="gamesGrid">
+        <button class="game-card game-click" data-game="click"><span class="game-orb">⚡</span><span class="game-title">Импульс</span><span class="game-desc">Точный тап · 15 сек</span><span class="game-cta">ЗАПУСТИТЬ <b>↗</b></span></button>
+        <button class="game-card game-wheel" data-game="wheel"><span class="game-orb">✺</span><span class="game-title">Галакто-колесо</span><span class="game-desc">Поймай сектор удачи</span><span class="game-cta">КРУТИТЬ <b>↗</b></span></button>
+        <button class="game-card game-dice" data-game="dice"><span class="game-orb">⚄</span><span class="game-title">Квантовый куб</span><span class="game-desc">Бросок в неизвестность</span><span class="game-cta">БРОСИТЬ <b>↗</b></span></button>
+        <button class="game-card game-scratch" data-game="scratch"><span class="game-orb">▧</span><span class="game-title">Нео-скретч</span><span class="game-desc">Сотри слой тайны</span><span class="game-cta">ОТКРЫТЬ <b>↗</b></span></button>
+        <button class="game-card game-chest" data-game="chest"><span class="game-orb">♜</span><span class="game-title">Звёздный модуль</span><span class="game-desc">Открой капсулу с лутом</span><span class="game-cta">ОТКРЫТЬ <b>↗</b></span></button>
+        <button class="game-card game-lab" data-tab="tasks"><span class="game-orb">⌬</span><span class="game-title">Квест-лаборатория</span><span class="game-desc">Миссии и особые цели</span><span class="game-cta">К МИССИЯМ <b>↗</b></span></button>
+      </div>
+      <section class="feature-card" id="dailyFeature"><div class="feature-art">✧</div><div class="feature-copy"><span class="eyebrow">DAILY STARDUST</span><h3>Сохрани свою серию</h3><p>Каждый день возвращайся за растущей наградой. Седьмой день — особенный.</p><button id="dailyFeatureBtn" class="primary-btn small">Забрать бонус <span>→</span></button></div><div class="streak-dots" id="streakDots"></div></section>
+      <section class="section-head"><div><span class="eyebrow">КАРТА ДОСТИЖЕНИЙ</span><h2>Твой прогресс</h2></div><span class="subtle-note">обновляется онлайн</span></section>
+      <div class="achievement-row" id="achievements"></div>
+    </section>
+    <section id="tabContent" class="hidden"></section>
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-tab="games"><span>✧</span><small>Игры</small></button>
+      <button class="nav-item nav-center" data-tab="tasks"><span>＋</span><small>Миссии</small></button>
+      <button class="nav-item" data-tab="referrals"><span>♧</span><small>Друзья</small></button>
+      <button class="nav-item" data-tab="profile"><span>☻</span><small>Профиль</small></button>
+    </nav>
+  </main>
+  <div id="toast" class="toast"></div>
+  <div id="modalRoot"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
