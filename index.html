@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <title>Zorynix — Play Club</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main id="app" class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">Z</div><div><div class="brand-name">ZORYNIX</div><div class="brand-sub">PLAY CLUB <span class="online-dot"></span></div></div></div>
+      <button class="icon-btn" id="profileShortcut" aria-label="Профиль">☻</button>
+    </header>
+    <section id="loading" class="loading-card"><div class="loader-orbit"><i></i></div><p>Загружаем твой клубный профиль…</p></section>
+    <section id="gateScreen" class="gate-screen hidden"></section>
+    <section id="mainContent" class="hidden">
+      <section class="hero-card">
+        <div class="hero-pattern"></div>
+        <div class="hero-topline"><span class="eyebrow">ТВОЙ CLUB-ПРОГРЕСС</span><span class="rank-pill" id="rankPill">✦ ROOKIE</span></div>
+        <div class="balance-line"><div><div class="balance-number" id="balance">0</div><div class="balance-label">БОНУСНЫЙ СЧЁТ <span>⭐</span></div></div><div class="bonus-token" aria-hidden="true"><span>★</span><i>+1</i></div></div>
+        <div class="currency-disclosure"><span class="disclosure-mark">i</span><span>Внутренние бонусы Zorynix · не Telegram Stars</span><button id="currencyInfo" type="button">Что это?</button></div>
+        <div class="hero-foot"><div><span class="tiny-muted">Начислено всего</span><b id="totalEarned">0 ⭐</b></div><div class="hero-divider"></div><div><span class="tiny-muted">Сегодня</span><b id="todayEarned">0 / 60 ⭐</b></div><div class="hero-divider"></div><div><span class="tiny-muted">Друзья</span><b id="refCount">0</b></div></div>
+      </section>
+      <div class="daily-cap-wrap"><div class="cap-label"><span>Твой дневной лимит</span><b id="capText">0 / 200 ⭐</b></div><div class="cap-track"><div id="capFill" class="cap-fill"></div></div><div class="cap-sub"><span>За игры и задания: до 60 ⭐</span><span>С бонусами друзей: до 200 ⭐</span></div></div>
+      <section class="section-head"><div><span class="eyebrow">ТВОЯ АКТИВНОСТЬ</span><h2>Сегодня в клубе</h2></div><button class="text-action" id="historyBtn">История ↗</button></section>
+      <section class="quick-grid">
+        <div class="quick-card streak-card"><div class="quick-icon">🔥</div><div><span class="quick-label">Серия входов</span><b id="streak">0 дней</b></div><button id="dailyBtn" class="mini-claim">Забрать</button></div>
+        <div class="quick-card mission-card"><div class="quick-icon">🎯</div><div><span class="quick-label">Активные миссии</span><b id="taskCount">0 заданий</b></div><button class="mini-claim alt" data-tab="tasks">Открыть</button></div>
+      </section>
+      <section class="section-head game-head"><div><span class="eyebrow">ВЫБИРАЙ РЕЖИМ</span><h2>Во что сыграем?</h2></div><span class="live-tag"><i></i> 5 ИГР</span></section>
+      <div class="games-grid" id="gamesGrid">
+        <button class="game-card game-click" data-game="click"><span class="game-orb">⚡</span><span class="game-title">Pulse Tap</span><span class="game-desc">Короткий раунд · КД 15 сек</span><span class="game-cta">ЗАПУСТИТЬ <b>↗</b></span></button>
+        <button class="game-card game-wheel" data-game="wheel"><span class="game-orb">✺</span><span class="game-title">Spin District</span><span class="game-desc">Поймай свой сектор</span><span class="game-cta">КРУТИТЬ <b>↗</b></span></button>
+        <button class="game-card game-dice" data-game="dice"><span class="game-orb">⚄</span><span class="game-title">Lucky Roll</span><span class="game-desc">Один бросок — новый шанс</span><span class="game-cta">БРОСИТЬ <b>↗</b></span></button>
+        <button class="game-card game-scratch" data-game="scratch"><span class="game-orb">▧</span><span class="game-title">Reveal Card</span><span class="game-desc">Открой скрытый результат</span><span class="game-cta">ОТКРЫТЬ <b>↗</b></span></button>
+        <button class="game-card game-chest" data-game="chest"><span class="game-orb">♜</span><span class="game-title">Mystery Drop</span><span class="game-desc">Распакуй сюрприз</span><span class="game-cta">ОТКРЫТЬ <b>↗</b></span></button>
+        <button class="game-card game-lab" data-tab="tasks"><span class="game-orb">⌬</span><span class="game-title">Квест-лаборатория</span><span class="game-desc">Миссии и особые цели</span><span class="game-cta">К МИССИЯМ <b>↗</b></span></button>
+      </div>
+      <section class="feature-card" id="dailyFeature"><div class="feature-art">✳</div><div class="feature-copy"><span class="eyebrow">DAILY STREAK</span><h3>Не теряй темп</h3><p>Заходи каждый день, забирай бонус и собирай свою серию. Седьмой день — особенный.</p><button id="dailyFeatureBtn" class="primary-btn small">Забрать бонус <span>→</span></button></div><div class="streak-dots" id="streakDots"></div></section>
+      <section class="section-head"><div><span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span><h2>Твои достижения</h2></div><span class="subtle-note">обновляется онлайн</span></section>
+      <div class="achievement-row" id="achievements"></div>
+    </section>
+    <section id="tabContent" class="hidden"></section>
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-tab="home"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-tab="games"><span>✧</span><small>Игры</small></button>
+      <button class="nav-item nav-center" data-tab="tasks"><span>＋</span><small>Миссии</small></button>
+      <button class="nav-item" data-tab="referrals"><span>♧</span><small>Друзья</small></button>
+      <button class="nav-item" data-tab="profile"><span>☻</span><small>Профиль</small></button>
+    </nav>
+  </main>
+  <div id="toast" class="toast"></div>
+  <div id="modalRoot"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
