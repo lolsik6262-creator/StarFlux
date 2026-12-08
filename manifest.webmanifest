@@ -1,0 +1,17 @@
+{
+  "name": "LUMENIX — играй. сияй. выводи.",
+  "short_name": "LUMENIX",
+  "description": "Зарабатывай звёзды за игры, задания и друзей.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#070712",
+  "theme_color": "#070712",
+  "icons": [
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
